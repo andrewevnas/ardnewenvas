@@ -1,5 +1,8 @@
 const R2_BASE = "https://pub-33c76e4a3ed44f69a77bbd901389d940.r2.dev";
 
+const PLAY_ICON  = `<svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 2.5v11l10-5.5z"/></svg>`;
+const PAUSE_ICON = `<svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 2h3.5v12H3V2zm6.5 0H13v12H9.5V2z"/></svg>`;
+
 // =============================================================================
 // INIT — detect which page we're on and boot the right logic
 // =============================================================================
@@ -86,28 +89,66 @@ async function initAlbum() {
           <span class="track__name">${escHtml(track.title)}</span>
           <span class="track__duration">--:--</span>
         </div>
-        <audio class="track__player" controls preload="metadata" aria-label="Play ${escHtml(track.title)}">
+        <div class="track__controls">
+          <button class="track__play-btn" aria-label="Play ${escHtml(track.title)}">${PLAY_ICON}</button>
+          <input class="track__scrubber" type="range" min="0" max="100" value="0" step="0.01" aria-label="Seek">
+        </div>
+        <audio preload="metadata">
           <source src="${escHtml(track.audioUrl)}" type="audio/mpeg" />
-          Your browser does not support the audio element.
         </audio>
       `;
 
-      const audio = li.querySelector("audio");
-      const durationSpan = li.querySelector(".track__duration");
+      const audio    = li.querySelector("audio");
+      const btn      = li.querySelector(".track__play-btn");
+      const scrubber = li.querySelector(".track__scrubber");
+      const durSpan  = li.querySelector(".track__duration");
 
-      // Auto-populate duration once audio headers are fetched
+      // Populate duration + scrubber max once headers arrive
       audio.addEventListener("loadedmetadata", () => {
         if (isFinite(audio.duration)) {
-          const m = Math.floor(audio.duration / 60);
-          const s = Math.floor(audio.duration % 60).toString().padStart(2, "0");
-          durationSpan.textContent = `${m}:${s}`;
+          scrubber.max = audio.duration;
+          durSpan.textContent = fmtTime(audio.duration);
         }
       });
 
-      // Exclusive playback — pause all other tracks when this one plays
+      // Play / pause button
+      btn.addEventListener("click", () => {
+        if (audio.paused) audio.play();
+        else              audio.pause();
+      });
+
+      // Swap icon on state change
+      audio.addEventListener("play",  () => { btn.innerHTML = PAUSE_ICON; });
+      audio.addEventListener("pause", () => { btn.innerHTML = PLAY_ICON;  });
+      audio.addEventListener("ended", () => {
+        btn.innerHTML   = PLAY_ICON;
+        scrubber.value  = 0;
+        setFill(scrubber, 0);
+      });
+
+      // Move scrubber as audio plays
+      audio.addEventListener("timeupdate", () => {
+        if (!scrubber.matches(":active")) {         // don't fight the user while dragging
+          scrubber.value = audio.currentTime;
+          setFill(scrubber, audio.currentTime / audio.duration * 100);
+        }
+      });
+
+      // Seek when scrubber moves
+      scrubber.addEventListener("input", () => {
+        audio.currentTime = scrubber.value;
+        setFill(scrubber, scrubber.value / scrubber.max * 100);
+      });
+
+      // Exclusive playback — pause every other track when this one starts
       audio.addEventListener("play", () => {
-        document.querySelectorAll(".track__player").forEach(other => {
-          if (other !== audio) other.pause();
+        document.querySelectorAll("audio").forEach(a => {
+          if (a !== audio) {
+            a.pause();
+            // reset other buttons to play icon
+            const otherBtn = a.closest(".track")?.querySelector(".track__play-btn");
+            if (otherBtn) otherBtn.innerHTML = PLAY_ICON;
+          }
         });
       });
 
@@ -133,4 +174,15 @@ function escHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function fmtTime(secs) {
+  const m = Math.floor(secs / 60);
+  const s = Math.floor(secs % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+// Update the scrubber's filled portion via a CSS custom property
+function setFill(scrubber, pct) {
+  scrubber.style.setProperty("--fill", `${Math.max(0, Math.min(100, pct))}%`);
 }

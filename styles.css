@@ -411,38 +411,85 @@ audio:focus-visible {
 
 
 /* =============================================================================
-   AUDIO PLAYER
-
-   On mobile the native <audio> element must be flush with both viewport edges.
-   We break it out of the .site-wrapper gutter using negative margins (same
-   technique as the cover art bleed above).  On desktop (>= 600px) the player
-   stays in-flow and fills the track row normally.
+   CUSTOM AUDIO PLAYER
+   Native <audio> is hidden. Controls are a play/pause button + range scrubber.
    ============================================================================= */
 
-.track__player {
-  display: block;
-  width: calc(100% + 2 * var(--content-padding));
-  height: 40px;
-
-  /* Pull left and right to viewport edges */
-  margin-left:  calc(-1 * var(--content-padding));
-  margin-right: calc(-1 * var(--content-padding));
-
-  /* Remove any residual browser spacing */
-  margin-top: 0;
-  margin-bottom: 0;
-
-  accent-color: var(--color-accent);
+/* Play / pause button */
+.track__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
 }
 
-/* Cancel the bleed on desktop — player stays within the content column */
-@media (min-width: 600px) {
-  .track__player {
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    height: 36px;
-  }
+.track__play-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width:  44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.track__play-btn:hover {
+  background: var(--color-surface);
+}
+
+.track__play-btn svg {
+  width:  18px;
+  height: 18px;
+  display: block;
+}
+
+/* Scrubber — styled range input */
+.track__scrubber {
+  --fill: 0%;
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 2px;
+  cursor: pointer;
+  outline: none;
+  /* Two-tone background: filled portion dark, unfilled portion border colour */
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--fill),
+    var(--color-border) var(--fill)
+  );
+}
+
+/* Thumb — Webkit (Chrome, Safari, iOS) */
+.track__scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width:  13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.track__scrubber::-webkit-slider-thumb:active {
+  transform: scale(1.3);
+}
+
+/* Thumb — Firefox */
+.track__scrubber::-moz-range-thumb {
+  width:  13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: none;
+  cursor: pointer;
 }
 
 
