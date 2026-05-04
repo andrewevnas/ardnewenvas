@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Albums</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="site-wrapper">
+
+    <nav class="album-nav" aria-label="Back to albums">
+      <a href="index.html" class="back-link">
+        <!-- Left-pointing arrow as a plain text character, no icon library needed -->
+        <span aria-hidden="true">&larr;</span> All Albums
+      </a>
+    </nav>
+
+    <main class="album-page">
+
+      <!-- Album header: cover art + metadata side by side on larger screens,
+           stacked on mobile -->
+      <section class="album-header" aria-label="Album information">
+
+        <div class="album-header__cover-wrap">
+          <img
+            id="album-cover"
+            src=""
+            alt=""
+            class="album-header__cover"
+            width="400"
+            height="400"
+          />
+        </div>
+
+        <div class="album-header__meta">
+          <h1 id="album-title" class="album-header__title"></h1>
+          <p id="album-artist" class="album-header__artist"></p>
+          <p id="album-year" class="album-header__year"></p>
+        </div>
+
+      </section>
+
+      <!-- Tracklist -->
+      <section class="tracklist" aria-label="Tracklist">
+        <h2 class="tracklist__heading">Tracks</h2>
+
+        <ol id="tracklist" class="tracklist__list">
+          <!-- Tracks are loaded dynamically from cloud storage via app.js -->
+        </ol>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
