@@ -92,15 +92,23 @@ async function initAlbum() {
         </audio>
       `;
 
-      // Auto-populate duration once audio headers are fetched
       const audio = li.querySelector("audio");
       const durationSpan = li.querySelector(".track__duration");
+
+      // Auto-populate duration once audio headers are fetched
       audio.addEventListener("loadedmetadata", () => {
         if (isFinite(audio.duration)) {
           const m = Math.floor(audio.duration / 60);
           const s = Math.floor(audio.duration % 60).toString().padStart(2, "0");
           durationSpan.textContent = `${m}:${s}`;
         }
+      });
+
+      // Exclusive playback — pause all other tracks when this one plays
+      audio.addEventListener("play", () => {
+        document.querySelectorAll(".track__player").forEach(other => {
+          if (other !== audio) other.pause();
+        });
       });
 
       tracklist.appendChild(li);

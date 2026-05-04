@@ -1,28 +1,30 @@
 /* =============================================================================
    DESIGN TOKENS
-   All colors, sizing, and spacing in one place.
    ============================================================================= */
 
 :root {
   /* Colors */
-  --color-bg:           #ffffff;
-  --color-surface:      #f7f7f7;   /* card hover background */
-  --color-border:       #e8e8e8;   /* subtle dividers */
-  --color-text-primary: #1a1a1a;   /* headings, body */
-  --color-text-muted:   #6b6b6b;   /* secondary info: artist, year, duration */
-  --color-accent:       #2b5ce6;   /* links, interactive elements */
-  --color-accent-hover: #1a3fa0;   /* link hover */
+  --color-bg:           #faf9f7;          /* warm off-white — not pure white */
+  --color-surface:      #f0eeeb;          /* card placeholder, subtle fills  */
+  --color-border:       #e2e0dc;          /* dividers                        */
+  --color-text-primary: #0f0f0f;          /* headings, body                  */
+  --color-text-muted:   #7a7672;          /* secondary: year, duration, nums */
+  --color-accent:       #0a0a0a;          /* links, interactive — near-black  */
+  --color-accent-hover: #333333;          /* link hover                      */
 
   /* Typography */
   --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
                  Helvetica, Arial, sans-serif;
-  --font-size-base:  16px;
-  --font-size-sm:    0.875rem;   /* 14px */
-  --font-size-lg:    1.125rem;   /* 18px */
-  --font-size-xl:    1.5rem;     /* 24px */
-  --font-size-2xl:   2rem;       /* 32px */
+  --font-size-base: 16px;
+  --font-size-xs:   0.8125rem;   /* 13px */
+  --font-size-sm:   0.875rem;    /* 14px */
+  --font-size-md:   0.9375rem;   /* 15px */
+  --font-size-lg:   1.125rem;    /* 18px */
+  --font-size-xl:   1.5rem;      /* 24px */
+  --font-size-2xl:  2rem;        /* 32px */
+  --font-size-3xl:  2.5rem;      /* 40px */
 
-  /* Spacing — a simple 4-point scale */
+  /* Spacing — 4-point base scale */
   --space-1:  4px;
   --space-2:  8px;
   --space-3:  12px;
@@ -34,7 +36,7 @@
 
   /* Layout */
   --max-width:       960px;
-  --content-padding: var(--space-5);  /* 24px page gutter */
+  --content-padding: var(--space-5);   /* 24px page gutter */
 }
 
 
@@ -73,10 +75,10 @@ a {
 
 a:hover {
   color: var(--color-accent-hover);
-  text-decoration: underline;
+  text-decoration: none;
 }
 
-/* Visible focus ring for keyboard navigation */
+/* Keyboard focus ring */
 a:focus-visible,
 button:focus-visible,
 audio:focus-visible {
@@ -102,9 +104,9 @@ audio:focus-visible {
    ============================================================================= */
 
 .site-header {
-  padding: var(--space-7) 0 var(--space-6);
+  padding: var(--space-6) 0 var(--space-5);
   border-bottom: 1px solid var(--color-border);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 }
 
 .site-title {
@@ -121,10 +123,15 @@ audio:focus-visible {
 
 .album-grid {
   display: grid;
-  /* 2 columns on small screens, up to 4 on wide screens */
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
+  gap: var(--space-4);              /* 16px on mobile — tighter than before  */
   padding-bottom: var(--space-8);
+}
+
+@media (min-width: 480px) {
+  .album-grid {
+    gap: var(--space-5);            /* 24px once there's a bit more room     */
+  }
 }
 
 @media (min-width: 560px) {
@@ -136,36 +143,39 @@ audio:focus-visible {
 @media (min-width: 780px) {
   .album-grid {
     grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);            /* 32px on desktop                       */
   }
 }
 
 
 /* Album card */
 
-.album-card {
-  /* No visible card borders by default — let the cover art do the work */
-}
-
 .album-card__link {
   display: block;
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
+  /* Lift effect lives here so it applies to the whole card, not just the image */
+  transition: transform 150ms ease;
+}
+
+.album-card__link:hover {
+  transform: translateY(-2px);
 }
 
 .album-card__link:hover .album-card__cover {
-  opacity: 0.88;
+  opacity: 0.85;
 }
 
 .album-card__link:hover .album-card__title {
-  color: var(--color-accent);
-  text-decoration: none;
+  color: var(--color-accent-hover);
 }
 
 .album-card__cover-wrap {
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background-color: var(--color-surface);  /* placeholder while image loads */
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
 }
 
@@ -173,14 +183,16 @@ audio:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Smooth opacity transition matches the card lift */
+  transition: opacity 150ms ease;
 }
 
 .album-card__title {
   margin-top: var(--space-2);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);    /* 15px — slightly larger than before  */
   font-weight: 500;
   color: var(--color-text-primary);
-  line-height: 1.4;
+  line-height: 1.35;
   /* Clamp to two lines so the grid stays tidy */
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -207,96 +219,134 @@ audio:focus-visible {
    ============================================================================= */
 
 .album-nav {
-  padding: var(--space-5) 0 var(--space-4);
+  padding: var(--space-5) 0 var(--space-3);
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   font-size: var(--font-size-sm);
+  font-weight: 500;
   color: var(--color-text-muted);
   text-decoration: none;
   letter-spacing: 0.01em;
+  transition: color 150ms ease;
 }
 
 .back-link:hover {
   color: var(--color-accent);
-  text-decoration: none;
 }
 
 
 /* =============================================================================
    ALBUM PAGE — HEADER (cover art + metadata)
+
+   Mobile:   cover is full-width and edge-to-edge (bleeds out of .site-wrapper
+             padding), metadata sits below it with normal gutter padding.
+   Desktop:  standard side-by-side layout, cover constrained to ~280px.
    ============================================================================= */
 
 .album-page {
   padding-bottom: var(--space-8);
 }
 
+/* --- Mobile layout (default, < 600px) ------------------------------------- */
+
 .album-header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  margin-bottom: var(--space-7);
-}
-
-@media (min-width: 600px) {
-  .album-header {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: var(--space-6);
-  }
+  gap: 0;                            /* cover and meta are flush; gap added below */
+  margin-bottom: var(--space-6);
 }
 
 .album-header__cover-wrap {
-  flex-shrink: 0;
-  width: 100%;
-  max-width: 280px;
+  /*
+   * Break out of the .site-wrapper padding so the image bleeds to both
+   * viewport edges.  The negative margin pulls the element out; the width
+   * compensates to cover the full viewport.
+   */
+  margin-left:  calc(-1 * var(--content-padding));
+  margin-right: calc(-1 * var(--content-padding));
+  width: calc(100% + 2 * var(--content-padding));
+
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: 1px solid var(--color-border);
   background-color: var(--color-surface);
-}
 
-/* On mobile, cover fills the available width up to 280px */
-@media (max-width: 599px) {
-  .album-header__cover-wrap {
-    max-width: 240px;
-  }
+  /* No border on mobile — edge-to-edge image needs none */
+  border: none;
 }
 
 .album-header__cover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .album-header__meta {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;  /* align to bottom of the cover block */
   gap: var(--space-2);
+  padding-top: var(--space-5);
   padding-bottom: var(--space-1);
 }
+
+/* --- Desktop layout (>= 600px) ------------------------------------------- */
+
+@media (min-width: 600px) {
+  .album-header {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-6);
+    margin-bottom: var(--space-7);
+  }
+
+  .album-header__cover-wrap {
+    /* Reset the mobile bleed — back to a contained, fixed-width block */
+    flex-shrink: 0;
+    width: 280px;
+    margin-left: 0;
+    margin-right: 0;
+    border: 1px solid var(--color-border);
+    /* aspect-ratio and overflow are still set from the base rule */
+  }
+
+  .album-header__meta {
+    padding-top: 0;
+    justify-content: flex-end;     /* align text to the bottom of the cover */
+    padding-bottom: var(--space-1);
+  }
+}
+
+/* Typography */
 
 .album-header__title {
   font-size: var(--font-size-2xl);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   color: var(--color-text-primary);
+}
+
+@media (min-width: 600px) {
+  .album-header__title {
+    font-size: var(--font-size-3xl);
+  }
 }
 
 .album-header__artist {
   font-size: var(--font-size-lg);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-text-primary);
+  line-height: 1.3;
 }
 
 .album-header__year {
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
+  letter-spacing: 0.02em;
 }
 
 
@@ -304,13 +354,14 @@ audio:focus-visible {
    ALBUM PAGE — TRACKLIST
    ============================================================================= */
 
+/*
+ * .tracklist__heading is hidden via display:none — the element still exists
+ * in the DOM (from album.html) but the heading is visually redundant on this
+ * page. If you have already removed the <h2> from album.html you can delete
+ * this rule entirely; it does no harm either way.
+ */
 .tracklist__heading {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-3);
+  display: none;
 }
 
 .tracklist__list {
@@ -318,85 +369,96 @@ audio:focus-visible {
   border-top: 1px solid var(--color-border);
 }
 
+
 /* Individual track row */
 
 .track {
   border-bottom: 1px solid var(--color-border);
-  padding: var(--space-4) 0;
+  padding: var(--space-4) 0 var(--space-3);
 }
 
 .track__info {
   display: grid;
   /* number | name | duration */
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 22px 1fr auto;
   align-items: baseline;
   gap: var(--space-3);
   margin-bottom: var(--space-3);
 }
 
 .track__number {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);     /* 13px — quieter than before */
   color: var(--color-text-muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
+  opacity: 0.7;
 }
 
 .track__name {
   font-size: 1rem;
   font-weight: 500;
   color: var(--color-text-primary);
+  line-height: 1.4;
 }
 
 .track__duration {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);     /* 13px — keeps it out of the way */
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  opacity: 0.8;
 }
 
 
 /* =============================================================================
    AUDIO PLAYER
 
-   The native <audio controls> element is used as-is.
-   We set a consistent width and let the browser render its built-in UI,
-   which already includes a scrubber, play/pause, and volume control.
-   Cross-browser appearance varies — that is acceptable for a personal project.
+   On mobile the native <audio> element must be flush with both viewport edges.
+   We break it out of the .site-wrapper gutter using negative margins (same
+   technique as the cover art bleed above).  On desktop (>= 600px) the player
+   stays in-flow and fills the track row normally.
    ============================================================================= */
 
 .track__player {
   display: block;
-  width: 100%;
-  height: 36px;     /* compact height; browser controls will scale to fit */
+  width: calc(100% + 2 * var(--content-padding));
+  height: 40px;
 
-  /* Remove any default browser spacing/margin */
-  margin: 0;
+  /* Pull left and right to viewport edges */
+  margin-left:  calc(-1 * var(--content-padding));
+  margin-right: calc(-1 * var(--content-padding));
 
-  /*
-   * accent-color tints the scrubber thumb and progress fill in Chromium
-   * and Firefox. It does not affect Safari's native player.
-   */
+  /* Remove any residual browser spacing */
+  margin-top: 0;
+  margin-bottom: 0;
+
   accent-color: var(--color-accent);
 }
 
-/* Error state shown when R2 fetch fails */
+/* Cancel the bleed on desktop — player stays within the content column */
+@media (min-width: 600px) {
+  .track__player {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    height: 36px;
+  }
+}
+
+
+/* Error state shown when audio fetch fails */
 .load-error {
   grid-column: 1 / -1;
-  color: #c00;
-  padding: var(--space-4) 0;
+  color: #b00000;
+  padding: var(--space-3) 0;
   font-size: var(--font-size-sm);
 }
 
-/*
- * On very narrow screens (< 360px) the audio element can overflow.
- * This ensures it stays contained.
- */
+
+/* Very narrow screens (< 360px) — prevent track info overflow */
 @media (max-width: 359px) {
-  .track__player {
-    min-width: 0;
-  }
   .track__info {
-    grid-template-columns: 20px 1fr auto;
+    grid-template-columns: 18px 1fr auto;
     gap: var(--space-2);
   }
 }
