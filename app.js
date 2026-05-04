@@ -1,3 +1,5 @@
+const R2_BASE = "https://pub-33c76e4a3ed44f69a77bbd901389d940.r2.dev";
+
 // =============================================================================
 // INIT — detect which page we're on and boot the right logic
 // =============================================================================
@@ -8,13 +10,13 @@ if (document.getElementById("album-grid")) {
 }
 
 // =============================================================================
-// LANDING PAGE — fetch album list from the API and render the grid
+// LANDING PAGE — fetch album list from R2 and render the grid
 // =============================================================================
 async function initLanding() {
   const grid = document.getElementById("album-grid");
 
   try {
-    const res = await fetch('/api/albums');
+    const res = await fetch(`${R2_BASE}/albums/index.json`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { albums } = await res.json();
 
@@ -48,7 +50,7 @@ async function initLanding() {
 }
 
 // =============================================================================
-// ALBUM PAGE — fetch album detail from the API and render tracklist
+// ALBUM PAGE — fetch album manifest from R2 and render tracklist
 // =============================================================================
 async function initAlbum() {
   const slug = new URLSearchParams(window.location.search).get("slug");
@@ -58,7 +60,7 @@ async function initAlbum() {
   }
 
   try {
-    const res = await fetch(`/api/albums/${encodeURIComponent(slug)}`);
+    const res = await fetch(`${R2_BASE}/albums/${encodeURIComponent(slug)}/manifest.json`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const album = await res.json();
 
@@ -90,8 +92,7 @@ async function initAlbum() {
         </audio>
       `;
 
-      // Populate duration once audio headers are fetched (preload="metadata"
-      // fetches just the file headers — no audio data downloaded yet)
+      // Auto-populate duration once audio headers are fetched
       const audio = li.querySelector("audio");
       const durationSpan = li.querySelector(".track__duration");
       audio.addEventListener("loadedmetadata", () => {
