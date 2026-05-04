@@ -1,0 +1,29 @@
+{
+  "slug": "Softclipper Sanctuary",
+  "title": "Softclipper Sanctuary",
+  "artist": "",
+  "year": 2026,
+  "coverUrl": "https://pub-33c76e4a3ed44f69a77bbd901389d940.r2.dev/albums/Softclipper Sanctuary/cover.jpg",
+  "tracks": [
+    {
+      "number": 1,
+      "title": "Besomebody",
+      "audioUrl": "https://pub-33c76e4a3ed44f69a77bbd901389d940.r2.dev/albums/Softclipper Sanctuary/01-besomebody.mp3"
+    },
+    {
+      "number": 2,
+      "title": "Wantmore3",
+      "audioUrl": "https://pub-33c76e4a3ed44f69a77bbd901389d940.r2.dev/albums/Softclipper Sanctuary/02-wantmore3.mp3"
+    },
+    {
+      "number": 3,
+      "title": "Song22",
+      "audioUrl": "https://pub-33c76e4a3ed44f69a77bbd901389d940.r2.dev/albums/Softclipper Sanctuary/03-song22.mp3"
+    },
+    {
+      "number": 4,
+      "title": "Paralyzed",
+      "audioUrl": "https://pub-33c76e4a3ed44f69a77bbd901389d940.r2.dev/albums/Softclipper Sanctuary/04-paralyzed.mp3"
+    }
+  ]
+}
